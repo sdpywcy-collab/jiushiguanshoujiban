@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>玖侍倌上线倒计时</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+      background: #7f0006; /* 酒红色 */
+      color: #f7f0df;
+    }
+
+    .page {
+      width: 100%;
+      min-height: 100vh;
+      max-width: 480px;        /* 适配手机宽度，上限 480 */
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px 24px;
+    }
+
+    /* 顶部文字 LOGO */
+    .logo-area {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .logo-main {
+      letter-spacing: 0.4em;
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .logo-sub {
+      margin-top: 6px;
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      opacity: 0.8;
+    }
+
+    /* 标题区域 */
+    .title-area {
+      text-align: center;
+      margin-bottom: 20px;
+      padding: 0 8px;
+    }
+
+    .title-main {
+      font-size: 22px;       /* 原来太大，这里控制在 22px */
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      line-height: 1.5;
+    }
+
+    /* 倒计时区域 */
+    .countdown-wrapper {
+      margin-top: 8px;
+      margin-bottom: 24px;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+
+    .countdown {
+      display: flex;
+      gap: 8px;
+    }
+
+    .time-block {
+      background: rgba(0, 0, 0, 0.22);
+      border-radius: 14px;
+      padding: 10px 8px 8px;
+      min-width: 70px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      border: 1px solid rgba(255, 232, 200, 0.35);
+    }
+
+    .time-number {
+      font-size: 44px;        /* 大号但不会撑满屏 */
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      line-height: 1;
+    }
+
+    .time-label {
+      font-size: 12px;
+      margin-top: 6px;
+      opacity: 0.9;
+    }
+
+    /* 中下部 LOGO 图标 */
+    .brand-logo-bottom {
+      width: 60%;
+      max-width: 260px;
+      margin-bottom: 18px;
+      margin-top: 6px;
+    }
+
+    .brand-logo-bottom img {
+      width: 100%;
+      display: block;
+    }
+
+    /* 底部信息 */
+    .bottom-info {
+      margin-top: auto;
+      width: 100%;
+      text-align: center;
+      font-size: 11px;
+      opacity: 0.9;
+      line-height: 1.7;
+    }
+
+    .bottom-highlight {
+      font-size: 13px;
+      margin-top: 6px;
+      font-weight: 500;
+    }
+
+    .divider {
+      width: 40px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(247, 240, 223, 0.9), transparent);
+      margin: 10px auto 8px;
+      opacity: 0.9;
+    }
+
+    .device-time {
+      margin-top: 4px;
+      font-size: 10px;
+      opacity: 0.7;
+    }
+
+    /* 横屏时简单收紧一下字号 */
+    @media (orientation: landscape) {
+      .page {
+        padding: 16px 24px;
+      }
+      .title-main {
+        font-size: 18px;
+      }
+      .time-number {
+        font-size: 32px;
+      }
+      .time-label {
+        font-size: 11px;
+      }
+    }
+  </style>
+</head>
+<body onload="startCountdown()">
+  <div class="page">
+    <!-- 顶部文字 LOGO -->
+    <div class="logo-area">
+      <div class="logo-main">玖侍倌</div>
+      <div class="logo-sub">JIU SHI GUAN</div>
+    </div>
+
+    <!-- 标题 -->
+    <div class="title-area">
+      <div id="title-main" class="title-main">距离玖侍倌正式上线</div>
+    </div>
+
+    <!-- 倒计时 -->
+    <div class="countdown-wrapper">
+      <div class="countdown">
+        <div class="time-block">
+          <div id="days" class="time-number">00</div>
+          <div class="time-label">天</div>
+        </div>
+        <div class="time-block">
+          <div id="hours" class="time-number">00</div>
+          <div class="time-label">时</div>
+        </div>
+        <div class="time-block">
+          <div id="minutes" class="time-number">00</div>
+          <div class="time-label">分</div>
+        </div>
+        <div class="time-block">
+          <div id="seconds" class="time-number">00</div>
+          <div class="time-label">秒</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 下方 LOGO 图标：同目录下放 logo.jpg -->
+    <div class="brand-logo-bottom">
+      <img src="logo.jpg" alt="玖侍倌LOGO" />
+    </div>
+
+    <!-- 底部信息 -->
+    <div class="bottom-info">
+      <div>上线渠道：微信小程序 · 搜索「玖侍倌」</div>
+      <div class="divider"></div>
+      <div class="bottom-highlight">玖侍倌上门，酒桌更欢腾！</div>
+      <div id="device-time" class="device-time"></div>
+    </div>
+  </div>
+
+  <script>
+    function startCountdown() {
+      // 月份从 0 开始：11 = 12 月
+      var launchTime = new Date(2025, 11, 11, 11, 0, 0).getTime();
+
+      function pad(num) {
+        return num < 10 ? "0" + num : "" + num;
+      }
+
+      function updateCountdown() {
+        var now = new Date().getTime();
+        var diff = launchTime - now;
+
+        // 显示当前设备时间（调试用）
+        var nowDate = new Date();
+        var y = nowDate.getFullYear();
+        var m = nowDate.getMonth() + 1;
+        var d = nowDate.getDate();
+        var hh = nowDate.getHours();
+        var mm = nowDate.getMinutes();
+        var ss = nowDate.getSeconds();
+        var deviceText = "设备当前时间：" +
+          y + "-" + pad(m) + "-" + pad(d) + " " +
+          pad(hh) + ":" + pad(mm) + ":" + pad(ss);
+        var deviceElem = document.getElementById("device-time");
+        if (deviceElem) {
+          deviceElem.innerHTML = deviceText;
+        }
+
+        if (diff <= 0) {
+          document.getElementById("days").textContent = "00";
+          document.getElementById("hours").textContent = "00";
+          document.getElementById("minutes").textContent = "00";
+          document.getElementById("seconds").textContent = "00";
+          document.getElementById("title-main").textContent = "玖侍倌 · 已正式上线";
+          return;
+        }
+
+        var dayMs = 24 * 60 * 60 * 1000;
+        var hourMs = 60 * 60 * 1000;
+        var minuteMs = 60 * 1000;
+        var secondMs = 1000;
+
+        var days = Math.floor(diff / dayMs);
+        diff = diff % dayMs;
+
+        var hours = Math.floor(diff / hourMs);
+        diff = diff % hourMs;
+
+        var minutes = Math.floor(diff / minuteMs);
+        diff = diff % minuteMs;
+
+        var seconds = Math.floor(diff / secondMs);
+
+        document.getElementById("days").textContent = pad(days);
+        document.getElementById("hours").textContent = pad(hours);
+        document.getElementById("minutes").textContent = pad(minutes);
+        document.getElementById("seconds").textContent = pad(seconds);
+
+        setTimeout(updateCountdown, 1000);
+      }
+
+      updateCountdown();
+    }
+  </script>
+</body>
+</html>
